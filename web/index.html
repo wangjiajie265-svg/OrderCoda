@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>OrderCoda · 歌单合并室</title>
+    <style>
+      /* design.css */
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="mark">
+        <svg width="39" height="39" viewBox="0 0 42 42" aria-hidden="true">
+          <rect width="42" height="42" rx="13" fill="#593de4" />
+          <path
+            d="M9 13H14Q21 13 21 21T28 29H33M9 29H14Q21 29 21 21T28 13H33"
+            stroke="#f5f2ff"
+            stroke-width="4"
+            fill="none"
+          /></svg
+        >OrderCoda
+      </div>
+      <span class="sub">歌单合并室</span>
+      <nav>
+        <button id="demo">恢复示例</button><button id="import">导入与编辑</button
+        ><button class="primary" id="download">↓　导出合并版</button>
+      </nav>
+    </header>
+    <main>
+      <article>
+        <div class="head">
+          <h1>曲序对照</h1>
+          <span id="summary"></span>
+          <div class="tabs">
+            <button id="resultTab" aria-pressed="true">合并版</button
+            ><button id="baseTab" aria-pressed="false">看原版</button>
+          </div>
+        </div>
+        <div class="legend">
+          <b><i>A</i>改稿 A</b><b id="centerTitle">合并顺序</b><b>改稿 B<i>B</i></b>
+        </div>
+        <div class="scroll" id="scroll"><div id="tracks"></div></div>
+        <div class="detail">
+          <div id="art"></div>
+          <div id="selected"></div>
+          <button id="locate">定位曲目</button>
+        </div>
+      </article>
+      <aside>
+        <section class="hero">
+          <div class="disc" aria-hidden="true"><i></i></div>
+          <div class="label">并列最优方案</div>
+          <div class="dial">
+            <input id="rank" type="text" inputmode="numeric" aria-label="当前方案序号" /><span
+              id="of"
+            ></span>
+          </div>
+          <div class="controls">
+            <button id="prev" aria-label="上一个方案">←</button
+            ><button id="next" aria-label="下一个方案">→</button><span id="cost"></span>
+          </div>
+        </section>
+        <section class="review">
+          <div class="head">
+            <h2>未采纳的改动</h2>
+            <span id="missed"></span>
+          </div>
+          <p>点曲名查看冲突路径，点「保留」锁定改动并重新合并。</p>
+          <div id="dropped"></div>
+          <div id="why"></div>
+          <div id="pinned"></div>
+          <div id="message" role="status"></div>
+        </section>
+        <section class="settings">
+          <h2>取舍偏好</h2>
+          <div class="row">
+            <label for="wa">改稿 A 权重<select id="wa"></select></label
+            ><label for="wb">改稿 B 权重<select id="wb"></select></label>
+          </div>
+          <p>双方一致的先后顺序始终保留。其余改动每放弃一对，计入对应权重。优先让总分最低。</p>
+        </section>
+      </aside>
+      <footer>
+        <span>本地处理　/　同一曲目集合　/　支持 TXT 与 UTF-8 M3U</span
+        ><button id="audit">下载取舍记录 JSON ↓</button>
+      </footer>
+    </main>
+    <dialog id="editor">
+      <div class="head">
+        <h2>导入或粘贴三个版本</h2>
+        <button id="close" aria-label="关闭">×</button>
+      </div>
+      <p>
+        每行一个唯一条目。三个版本只能改变顺序。扩展 M3U 的 #EXTINF 请跟随对应路径一起移动。使用 UTF-8
+        编码，文件中的链接不会被访问。
+      </p>
+      <div id="inputs"></div>
+      <p>最多 512 项，每个互相牵制的冲突块最多 20 项。应用后会清除手动锁定并重置权重。</p>
+      <div class="foot">
+        <span id="problem" role="alert"></span><button class="primary" id="apply">合并三个版本</button>
+      </div>
+    </dialog>
+    <script>
+      /* core.js */
+    </script>
+    <script>
+      /* app.js */
+    </script>
+  </body>
+</html>
